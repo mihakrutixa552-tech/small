@@ -23,7 +23,7 @@ jobs:
         run: |
           F=mod_src/src/main/java/com/sizepills/SizePills.java
           sed -i '/import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;/d' $F
-          sed -i 's/FabricItemGroup\.builder()/CreativeModeTab.builder()/' $F
+          sed -i 's/FabricItemGroup\.builder()/CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)/' $F
           grep -n "CreativeModeTab" $F
 
       - name: Set up JDK 25
