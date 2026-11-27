@@ -13,10 +13,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Unzip mod source
+      - name: Unzip and fix build.gradle
         run: |
           unzip -o size-pills-mod.zip -d mod_src
-          ls -la mod_src
+          sed -i 's/project\.loom_version/loom_version/g' mod_src/build.gradle
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
