@@ -13,6 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Unzip mod source
+        run: |
+          unzip -o size-pills-mod.zip -d mod_src
+          ls -la mod_src
+
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -25,11 +30,12 @@ jobs:
           gradle-version: '9.2.0'
 
       - name: Build with Gradle
+        working-directory: ./mod_src
         run: gradle build
 
       - name: Upload built mod
         uses: actions/upload-artifact@v4
         with:
           name: size-pills-mod
-          path: build/libs/*.jar
+          path: mod_src/build/libs/*.jar
           
