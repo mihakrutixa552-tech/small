@@ -18,7 +18,13 @@ jobs:
           unzip -o size-pills-mod.zip -d mod_src
           rm -rf mod_src/.github
           sed -i 's/\${project\.loom_version}/1.17-SNAPSHOT/' mod_src/build.gradle
-          grep -n "fabric-loom" mod_src/build.gradle
+
+      - name: Fix FabricItemGroup
+        run: |
+          F=mod_src/src/main/java/com/sizepills/SizePills.java
+          sed -i '/import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;/d' $F
+          sed -i 's/FabricItemGroup\.builder()/CreativeModeTab.builder()/' $F
+          grep -n "CreativeModeTab" $F
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
